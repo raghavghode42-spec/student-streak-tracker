@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Streak Tracker — track POTD, coding practice, cloud learning and hackathon deadlines in one place." />
+  <title>Student Streak Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">⚡</span> StreakTrack</a>
+      <span class="badge">AWS Amplify Hackathon</span>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">Learning &amp; Creativity</p>
+      <h1>Small daily wins.<br /><span>Big student goals.</span></h1>
+      <p class="lede">Track your Problem of the Day, coding practice, cloud learning and hackathon deadlines — one check-in at a time. No sign-up, your data stays in your browser.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#trackers">Check in today</a>
+        <a class="btn btn-ghost" href="#deadlines">View deadlines</a>
+      </div>
+    </div>
+    <section class="stats" aria-label="Your progress summary">
+      <article><strong id="statActive">0</strong><span>Active trackers</span></article>
+      <article><strong id="statCheckins">0</strong><span>Total check-ins</span></article>
+      <article><strong id="statBest">0</strong><span>Best current streak</span></article>
+      <article><strong id="statDeadlines">0</strong><span>Upcoming deadlines</span></article>
+    </section>
+  </header>
+
+  <main>
+    <section id="trackers" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Today's streaks</h2>
+          <p id="todayLabel"></p>
+        </div>
+        <button id="resetDemo" class="btn btn-small btn-ghost" type="button">Reset demo data</button>
+      </div>
+      <div id="trackerGrid" class="grid" aria-live="polite"></div>
+      <p id="emptyTrackers" class="empty" hidden>No trackers yet. Add your first goal below.</p>
+
+      <form id="trackerForm" class="card form-card">
+        <h3>Add a tracker</h3>
+        <label>Goal name
+          <input id="trackerName" required maxlength="48" placeholder="e.g. GeeksforGeeks POTD" />
+        </label>
+        <label>Category
+          <select id="trackerCategory">
+            <option>Coding</option><option>Cloud</option><option>Cybersecurity</option>
+            <option>Open Source</option><option>Study</option><option>Other</option>
+          </select>
+        </label>
+        <label>Target days
+          <input id="trackerTarget" type="number" min="1" max="365" value="21" required />
+        </label>
+        <button class="btn btn-primary" type="submit">Add tracker</button>
+      </form>
+    </section>
+
+    <section id="deadlines" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Hackathon deadlines</h2>
+          <p>Never miss a submission window again.</p>
+        </div>
+      </div>
+      <div id="deadlineList" class="deadline-list" aria-live="polite"></div>
+      <p id="emptyDeadlines" class="empty" hidden>No deadlines yet. Add one below.</p>
+
+      <form id="deadlineForm" class="card form-card">
+        <h3>Add a deadline</h3>
+        <label>Event name
+          <input id="deadlineName" required maxlength="64" placeholder="e.g. Winter of Code submission" />
+        </label>
+        <label>Date
+          <input id="deadlineDate" type="date" required />
+        </label>
+        <label>Link (optional)
+          <input id="deadlineLink" type="url" placeholder="https://…" />
+        </label>
+        <button class="btn btn-primary" type="submit">Add deadline</button>
+      </form>
+    </section>
+
+    <section class="section how">
+      <h2>How it works</h2>
+      <div class="grid three">
+        <article class="card"><span aria-hidden="true">🎯</span><h3>Pick a goal</h3><p>POTD, TryHackMe, AWS Builder, open source — anything you want to do daily.</p></article>
+        <article class="card"><span aria-hidden="true">✅</span><h3>Check in daily</h3><p>One tap records today. Miss a day and the current streak restarts — honestly.</p></article>
+        <article class="card"><span aria-hidden="true">🏆</span><h3>Hit your target</h3><p>Progress bars and deadline countdowns keep the finish line visible.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for the AWS Amplify “Amplify Your Ideas” hackathon · Static front end hosted on AWS Amplify · Data stored locally in your browser</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
